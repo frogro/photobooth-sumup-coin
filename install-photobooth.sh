@@ -405,7 +405,7 @@ function install_sumup_webhook_dependencies() {
         error "Failed to update package lists."
     fi
 
-    if ! install_packages "${SUMUP_WEBHOOK_PACKAGES[@]}"; then
+    if ! install_packages "${SUMUP_WEBHOOK_PACKAGES=[@]}"; then
         error "Failed to install SumUp webhook dependencies via apt."
         return 1
     fi
