@@ -23,8 +23,8 @@ WEBBROWSER="unknown"
 
 # GitHub
 GIT_INSTALLED=false
-BRANCH="dev"
-REMOTE_BRANCH_API="https://api.github.com/repos/PhotoboothProject/photobooth/branches/${BRANCH}"
+BRANCH="main"
+REMOTE_BRANCH_API="https://github.com/frogro/photobooth-sumup-coin"
 REMOTE_BRANCH_SHA=""
 
 # OS environment
@@ -405,7 +405,7 @@ function install_sumup_webhook_dependencies() {
         error "Failed to update package lists."
     fi
 
-    if ! install_packages "${SUMUP_WEBHOOK_PACKAGES=[@]}"; then
+    if ! install_packages "${SUMUP_WEBHOOK_PACKAGES[@]}"; then
         error "Failed to install SumUp webhook dependencies via apt."
         return 1
     fi
@@ -2958,7 +2958,7 @@ function do_git_clone() {
     chown www-data:www-data "$INSTALLFOLDERPATH"
 
     info "GitHub clone" "Cloning the Photobooth repository..."
-    if ! sudo -u www-data git clone https://github.com/PhotoboothProject/photobooth "$INSTALLFOLDERPATH" >/dev/null 2>&1; then
+    if ! sudo -u www-data git clone https://github.com/frogro/photobooth-sumup-coin "$INSTALLFOLDERPATH" >/dev/null 2>&1; then
         error "Failed to clone the Photobooth repository."
         confirm "Error: git clone failed" "Failed to clone the Photobooth repository.\nPlease check your network connection and permissions, then retry."
         return 1
